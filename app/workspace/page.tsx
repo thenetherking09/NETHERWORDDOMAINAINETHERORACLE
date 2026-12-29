@@ -20,7 +20,7 @@ export default async function WorkspacePage() {
   return (
     <main className="page-shell workspace-shell">
       <header className="topbar"><Link className="wordmark" href="/">✧ NETHERORACLE</Link><div className="topbar-actions"><span className="topbar-note">{user.email}</span><form action="/sign-out" method="post"><button className="signout-button">SIGN OUT</button></form></div></header>
-      <section className="workspace-intro"><div><p className="eyebrow">YOUR PRIVATE LIBRARY</p><h1>Welcome <em>back.</em></h1><p className="intro-copy">Your conversations stay yours. Pick up where you left off or begin a new thread.</p></div><form action={createConversationAction}><button className="new-conversation-button">＋ NEW CONVERSATION</button></form></section>
+      <section className="workspace-intro"><div><p className="eyebrow">YOUR PRIVATE LIBRARY</p><h1>Welcome <em>back.</em></h1><p className="intro-copy">Your conversations stay yours. Pick up where you left off or begin a new thread.</p><Link className="studio-launch-link" href="/studio">✧ OPEN THE CREATIVE STUDIO ↗</Link></div><form action={createConversationAction}><button className="new-conversation-button">＋ NEW CONVERSATION</button></form></section>
       <section className="conversation-list">
         <div className="list-heading"><h2>CONVERSATIONS</h2><span>{conversations?.length ?? 0} SAVED</span></div>
         {conversations?.length ? conversations.map((conversation) => (
