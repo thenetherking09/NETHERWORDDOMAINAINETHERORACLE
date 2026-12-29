@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { signInAction, signUpAction } from "./actions";
@@ -12,7 +13,7 @@ export default async function SignInPage({ searchParams }: Props) {
 
   return (
     <main className="page-shell auth-shell">
-      <header className="topbar"><a className="wordmark" href="/">✧ NETHERORACLE</a><div className="topbar-note">MEMBER ACCESS</div></header>
+      <header className="topbar"><Link className="wordmark" href="/">✧ NETHERORACLE</Link><div className="topbar-note">MEMBER ACCESS</div></header>
       <section className="auth-card">
         <p className="eyebrow">A PRIVATE CREATIVE WORKSPACE</p>
         <h1>Enter your <em>world.</em></h1>
