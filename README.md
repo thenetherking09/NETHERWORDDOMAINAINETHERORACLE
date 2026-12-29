@@ -1,39 +1,41 @@
 # NetherOracle
 
-NetherOracle is the standalone creative intelligence workspace for Netherworld Domain.
+Standalone creative intelligence workspace for Netherworld Domain.
 
-## Current foundation
-
+## Phase 1
 - Next.js App Router + TypeScript.
 - Streaming chat UI using AI SDK 6.
 - Provider/model selection through Vercel AI Gateway.
-- A dedicated creative system prompt that distinguishes established canon from suggestions.
-- Server-side request validation and configurable output limits.
-- AI requests are disabled by default until an authenticated access layer is implemented.
+- Creative system prompt with canon-aware instructions.
 
-## Local setup
+## Phase 2
+- Supabase Auth with cookie-backed SSR sessions.
+- Email/password sign-in and account registration.
+- Protected private workspace and sign-out.
+- Private conversations and messages with row-level security.
+- Each chat is scoped to its authenticated owner.
 
-1. Install Node.js 22 or newer.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env.local`.
-4. Set `AI_GATEWAY_API_KEY` and `ORACLE_MODEL` using the current model ID available in your AI Gateway account.
-5. Keep `ORACLE_CHAT_ENABLED=false` until the authentication and abuse-protection phase is complete.
-6. Run `npm run dev`.
+## Setup
+1. Create a dedicated Supabase project for NetherOracle. Do not reuse the main Netherworld Domain production project.
+2. Apply `database/migrations/20261229130000_phase2_auth_conversations.sql` to that dedicated project.
+3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the project Connect dialog.
+4. Set the Auth site URL to the deployed Oracle URL and add `/auth/callback` to the allowed redirect URLs.
+5. Set `NEXT_PUBLIC_SITE_URL` to the Oracle origin.
+6. Set `AI_GATEWAY_API_KEY`, `ORACLE_MODEL` and `ORACLE_CHAT_ENABLED=true` only after rate limiting and abuse protection are enabled.
+7. Run `npm install`, `npm run typecheck`, `npm run lint`, and `npm run build`.
 
-## Environment
-
-- `AI_GATEWAY_API_KEY`: server-only AI Gateway credential.
-- `ORACLE_MODEL`: provider/model identifier configured by the project owner.
-- `ORACLE_CHAT_ENABLED`: explicit server-side switch. Do not enable on a public deployment before authentication and rate limiting are active.
+## Security
+- Supabase service-role keys are not used in this app.
+- Never put secrets in `NEXT_PUBLIC_*` variables.
+- All user data tables have RLS and owner checks.
+- AI endpoints require a verified Supabase user.
+- Keep AI generation disabled until deployment configuration and rate limits are in place.
 
 ## Roadmap
-
-1. Application and streaming chat foundation.
-2. Authentication, member roles, secure conversation persistence and rate limits.
+1. App and streaming foundation.
+2. Authentication and persistent conversations.
 3. Story workspace: projects, bibles, characters, chapters, timelines and relationships.
 4. Canon-aware retrieval and revision history.
-5. Image/video generation provider adapters and media workflow.
+5. Image/video provider adapters and media workflow.
 6. Main-site integration and deployment hardening.
-7. Self-hosted inference last, after the provider-based system is stable.
-
-No model API key, database credential or other secret belongs in Git.
+7. Self-hosted inference last.

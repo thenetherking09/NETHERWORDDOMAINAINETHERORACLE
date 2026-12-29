@@ -1,6 +1,6 @@
 {
   "name": "netheroracle",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@ai-sdk/react": "latest",
+    "@supabase/ssr": "0.10.0",
+    "@supabase/supabase-js": "2.121.0",
     "ai": "latest",
     "next": "latest",
     "react": "latest",
