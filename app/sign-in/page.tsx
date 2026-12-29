@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { signInAction, signUpAction } from "./actions";
+import { signUpAction } from "./actions";
+import { SignInForm } from "@/components/sign-in-form";
 
 export const dynamic = "force-dynamic";
 
@@ -22,11 +23,7 @@ export default async function SignInPage({ searchParams }: Props) {
         <p className="intro-copy">Sign in to continue your conversations and keep your creative work together.</p>
         {params.error ? <p className="error-message" role="alert">{params.error}</p> : null}
         {params.message ? <p className="success-message" role="status">{params.message}</p> : null}
-        <form action={signInAction} className="auth-form">
-          <label htmlFor="signin-email">EMAIL</label><input id="signin-email" name="email" type="email" autoComplete="email" required maxLength={254} />
-          <label htmlFor="signin-password">PASSWORD</label><input id="signin-password" name="password" type="password" autoComplete="current-password" required minLength={8} maxLength={128} />
-          <button type="submit">SIGN IN <span>↗</span></button>
-        </form>
+        <SignInForm />
         <div className="auth-divider"><span>NEW TO NETHERORACLE</span></div>
         <form action={signUpAction} className="auth-form">
           <label htmlFor="signup-email">EMAIL</label><input id="signup-email" name="email" type="email" autoComplete="email" required maxLength={254} />
