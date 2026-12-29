@@ -50,3 +50,46 @@ footer{margin-top:auto;padding:34px 0 22px;text-align:center;color:#71675d;font-
 footer span{color:var(--bronze);padding:0 8px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:650px){.page-shell{width:calc(100% - 28px)}.topbar{height:62px}.topbar-note{display:none}.intro{padding:48px 0 25px}.intro-copy{font-size:14px}.chat-panel{padding:15px}.private-label{font-size:7px;padding:6px}.chat-heading h2{font-size:19px}.messages{min-height:300px;max-height:54vh}.message{max-width:96%}.composer-foot span{font-size:7px;letter-spacing:.1em}}
+
+/* Phase 2: account access and private conversation library */
+.auth-shell,.workspace-shell,.conversation-shell{min-height:100svh}
+.auth-card{width:min(100%,520px);margin:clamp(48px,10vh,110px) auto 70px;padding:clamp(22px,5vw,42px);border:1px solid var(--line);background:linear-gradient(145deg,rgba(28,23,20,.97),rgba(13,12,12,.98));box-shadow:0 24px 90px rgba(0,0,0,.4)}
+.auth-card h1,.workspace-intro h1,.conversation-page-heading h1{margin:13px 0;font:500 clamp(36px,6vw,58px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.035em}
+.auth-card h1 em,.workspace-intro h1 em{color:#c9a77e;font-weight:400}
+.auth-form{display:grid;gap:9px;margin-top:20px}
+.auth-form label{margin-top:9px;color:var(--bronze);font-size:9px;letter-spacing:.15em}
+.auth-form input{width:100%;height:46px;border:1px solid var(--line);background:#0b0a0a;color:var(--ivory);padding:0 12px;outline:none}
+.auth-form input:focus{border-color:var(--bronze)}
+.auth-form button,.new-conversation-button{height:46px;border:1px solid rgba(196,154,101,.55);background:linear-gradient(135deg,#80613d,#493522);color:#fff0dd;padding:0 18px;font-size:10px;letter-spacing:.13em;cursor:pointer}
+.auth-form button span{margin-left:12px}
+.auth-form .secondary-auth-button{background:transparent;color:#d9c5a7}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:26px 0 8px;color:#8d8174;font-size:8px;letter-spacing:.15em}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:var(--line)}
+.auth-note{display:block;margin-top:18px;color:#887d71;font-size:10px;line-height:1.6}
+.success-message{padding:11px;border:1px solid rgba(125,160,120,.35);color:#b8d2ac;font-size:12px;line-height:1.6}
+.topbar-actions{display:flex;align-items:center;gap:16px}
+.topbar-actions form{margin:0}
+.signout-button,.delete-conversation,.delete-thread-button{border:1px solid var(--line);background:transparent;color:#c9b99f;padding:9px 12px;font-size:9px;letter-spacing:.12em;cursor:pointer}
+.workspace-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:70px 0 42px}
+.workspace-intro .intro-copy{margin-bottom:0}
+.new-conversation-button{white-space:nowrap}
+.conversation-list{border:1px solid var(--line);background:rgba(18,15,14,.78);padding:22px}
+.list-heading{display:flex;justify-content:space-between;align-items:center;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.list-heading h2{margin:0;color:#d5c2a4;font-size:10px;letter-spacing:.16em}
+.list-heading span{color:#877b6d;font-size:9px;letter-spacing:.12em}
+.conversation-row{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(196,154,101,.12)}
+.conversation-row>a{display:flex;align-items:center;gap:13px;min-width:0;flex:1;padding:17px 4px;color:inherit;text-decoration:none}
+.conversation-icon{color:var(--bronze);font-size:20px}
+.conversation-copy{display:grid;gap:5px;min-width:0}
+.conversation-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e8dfd2;font:16px 'Playfair Display',Georgia,serif}
+.conversation-copy small{color:#897e72;font-size:10px}
+.conversation-open{margin-left:auto;color:#c4a36e;font-size:9px;letter-spacing:.12em}
+.delete-conversation{border:0;color:#8e7866;font-size:19px}
+.no-conversations{padding:60px 15px;text-align:center}
+.no-conversations>span{color:var(--bronze);font-size:26px}
+.no-conversations h2{font:22px 'Playfair Display',Georgia,serif}
+.no-conversations p{color:#9e9284;font:13px Georgia,serif}
+.back-link{color:#c4a36e;text-decoration:none;font-size:9px;letter-spacing:.1em}
+.conversation-page-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:34px 0 24px}
+.conversation-page-heading h1{font-size:32px}
+@media(max-width:650px){.workspace-intro{align-items:flex-start;flex-direction:column;padding:44px 0 28px}.workspace-intro form,.new-conversation-button{width:100%}.conversation-list{padding:14px}.conversation-open{display:none}.topbar-actions{gap:8px}.topbar-note{display:none}.conversation-page-heading{align-items:flex-start;flex-direction:column}.back-link{font-size:8px}}

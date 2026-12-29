@@ -15,7 +15,8 @@ create table if not exists public.oracle_conversations (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   last_message_at timestamptz,
-  archived_at timestamptz
+  archived_at timestamptz,
+  constraint oracle_conversations_id_user_unique unique (id, user_id)
 );
 
 create index if not exists oracle_conversations_user_updated_idx
@@ -23,7 +24,7 @@ create index if not exists oracle_conversations_user_updated_idx
   where archived_at is null;
 
 create table if not exists public.oracle_messages (
-  id uuid primary key default gen_random_uuid(),
+  id text primary key default gen_random_uuid()::text,
   conversation_id uuid not null references public.oracle_conversations(id) on delete cascade,
   user_id uuid not null references auth.users(id) on delete cascade,
   role text not null check (role in ('user', 'assistant')),
@@ -34,9 +35,6 @@ create table if not exists public.oracle_messages (
     references public.oracle_conversations(id, user_id)
     on delete cascade
 );
-
-create unique index if not exists oracle_conversations_id_user_unique
-  on public.oracle_conversations (id, user_id);
 
 create index if not exists oracle_messages_conversation_created_idx
   on public.oracle_messages (conversation_id, created_at);
