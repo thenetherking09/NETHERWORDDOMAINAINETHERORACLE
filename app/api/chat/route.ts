@@ -31,9 +31,9 @@ export async function POST(request: Request) {
 
     const lastMessage = body.messages[body.messages.length - 1];
     if (lastMessage.role !== "user") return Response.json({ error: "The latest message must be from you." }, { status: 400 });
-    const userText = Array.isArray(lastMessage.parts) ? lastMessage.parts
-      .filter((part) => part.type === "text" && typeof part.text === "string")
-      .map((part) => part.text).join("\n").trim() : "";
+    const userText = Array.isArray(lastMessage.parts)
+      ? lastMessage.parts.flatMap((part) => part.type === "text" ? [part.text] : []).join("\n").trim()
+      : "";
     if (!userText || userText.length > 12000) return Response.json({ error: "Messages must contain between 1 and 12,000 characters." }, { status: 400 });
 
     const { error: saveUserError } = await supabase.from("oracle_messages").upsert({
