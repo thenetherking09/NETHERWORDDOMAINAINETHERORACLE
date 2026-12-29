@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { signInAction, signUpAction } from "./actions";
 
+export const dynamic = "force-dynamic";
+
 type Props = { searchParams: Promise<{ error?: string; message?: string }> };
 
 export default async function SignInPage({ searchParams }: Props) {
