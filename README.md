@@ -1,37 +1,17 @@
 # NetherOracle
 
-NetherOracle is the creative assistant and operations companion for Netherworld Domain. Its interface should feel like a natural conversation, not a project-management system.
+NetherOracle is the creative assistant and operations companion for Netherworld Domain. Its primary experience is open-ended story generation: start with a premise, a rough idea, a scene, a draft or a simple instruction and let the Oracle develop it. No project setup is required.
 
 ## Product direction
 
-### 1. Creative assistant
-- Open-ended, Gemini-style story generation and brainstorming.
-- Start from a sentence, idea, draft, scene, or prompt; no required project setup or structured writing parameters.
-- Continue, expand, rewrite, imagine, and write complete stories in the voice and direction requested by the user.
-- Respect user-provided canon and never revive retired lore.
+- **Oracle Writer:** Gemini-style ease for brainstorming, story generation, continuation, expansion, rewriting, scene writing and long-form creative work. Optional projects, bibles, characters, chapters, relationships, timelines and revision snapshots never gate writing.
+- **Oracle Assistant:** Telegram bot, signed main-site activity events, continuous monitoring, alerts, permission-controlled actions and an auditable activity log.
+- **Public Story Library:** member submissions, moderator approval, public discovery and GitHub-backed published story source where practical.
+- **Video Showcase:** selected preview images/videos sourced from the main site's Gallery. Keep original media in the main repository where practical; do not duplicate everything into Oracle or Supabase Storage. Paid original delivery must remain protected server-side.
 
-### 2. Website and Telegram monitoring
-- Receive Telegram bot updates through a verified webhook.
-- Receive website activity events through a signed server-to-server endpoint.
-- Persist events, surface important activity in Oracle, and send Telegram alerts.
-- Monitoring must run through durable scheduled/event infrastructure; do not rely on an in-memory process or a browser tab.
-- Never expose bot tokens, signing secrets, or privileged database credentials.
+## Product specification
 
-### 3. Public Library
-- Members can submit stories.
-- Admin/moderator review is required before publication.
-- Published stories are public and discoverable.
-- Store approved story source in the GitHub repository where practical; database records track publication and repository revision.
-
-### 4. Gallery sales showcase
-- Read eligible image/video previews from the main Netherworld Domain gallery through a controlled integration.
-- Show previews to customers with a verified purchase entitlement.
-- Keep original media in the main repository where practical. Do not copy paid originals into a public Oracle bundle.
-- Enforce purchase access on the server, not only in the UI.
-
-## Deliberately out of scope
-
-Do not build story projects, novel bibles, character databases, chapter/scene managers, relationship graphs, timelines, revision snapshot systems, or a Creative Studio dashboard.
+See [docs/oracle-product-spec.md](docs/oracle-product-spec.md) for interaction principles, access rules, security boundaries, delivery sequence and acceptance criteria.
 
 ## Current foundation
 
@@ -39,7 +19,7 @@ Do not build story projects, novel bibles, character databases, chapter/scene ma
 - AI SDK streaming chat through Vercel AI Gateway.
 - Dedicated Supabase project for Oracle identity and private conversations.
 - Supabase row-level security on private conversation data.
-- AI generation remains disabled until provider configuration, rate limits, and abuse protections are ready.
+- AI generation remains disabled until provider configuration, rate limits and abuse protections are ready.
 
 ## Environment
 
@@ -53,12 +33,17 @@ Required to enable generation:
 - `ORACLE_MODEL`
 - `ORACLE_CHAT_ENABLED=true`
 
-Integration secrets (server-only; configure only when the corresponding feature is implemented):
+Server-only integration secrets (configure only when the corresponding feature is implemented):
 - `TELEGRAM_BOT_TOKEN`
 - `TELEGRAM_WEBHOOK_SECRET`
 - `ORACLE_MONITOR_SECRET`
-- Main-site event signing secret and approved gallery API credentials.
+- Main-site event signing secret and approved Gallery integration credentials.
+- GitHub publication credentials and payment provider webhook secrets, when those integrations are selected.
 
 ## Development
 
 Run `npm install`, `npm run typecheck`, `npm run lint`, and `npm run build`.
+
+## Database
+
+The initial auth/conversation migration is in `database/migrations/20261229130000_phase2_auth_conversations.sql`. The product foundation migration is `database/migrations/20261230110000_oracle_library_operations_showcase.sql`. Apply migrations only to the dedicated NetherOracle Supabase project, never the main-site project.
