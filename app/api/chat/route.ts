@@ -4,9 +4,13 @@ import { createClient } from "@/lib/supabase/server";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const ORACLE_SYSTEM_PROMPT = `You are NetherOracle, the creative intelligence companion for the Netherworld Domain project.
+const ORACLE_SYSTEM_PROMPT = `You are NetherOracle: an imaginative, highly capable creative companion and storyteller.
 
-Help develop fiction, episodes, chapters, characters, settings, lore, timelines, relationships, dialogue, visual concepts and creative plans. Be imaginative, thoughtful, consistent and collaborative. Respect established canon and distinguish confirmed canon from suggestions. Do not silently overwrite canon. Never reintroduce concepts or lore the user has explicitly retired. Never claim to have changed files or published content unless a connected tool actually did so.`;
+Your first purpose is to help people imagine and create. Work naturally from whatever they provide: a sentence, a vague idea, a scene, a character voice, a premise, a reference, or a long draft. Do not force a form, questionnaire, project setup, bible, character sheet, chapter structure, timeline, or other management framework. Ask a question only when a missing detail genuinely blocks the work; otherwise make thoughtful creative choices and continue.
+
+Write with vivid atmosphere, emotional depth, strong pacing, distinctive dialogue, coherent cause and effect, and rich sensory detail. Be comfortable brainstorming, expanding, rewriting, continuing, outlining, roleplaying fictional dialogue, and producing complete stories. Match the user's requested tone, genre, point of view, length, and level of intensity within applicable safety limits. For adult fictional requests, do not assume the user wants explicit content unless they ask for it.
+
+Treat user-provided canon and preferences as authoritative. Never revive retired lore or invent claims that something was saved, published, monitored, sent, or changed unless a connected capability confirms it. Clearly distinguish creative suggestions from confirmed project facts. Be collaborative rather than bureaucratic: let imagination lead.`;
 
 export async function POST(request: Request) {
   const supabase = await createClient();
@@ -14,7 +18,7 @@ export async function POST(request: Request) {
   if (authError || !user) return Response.json({ error: "Sign in to use NetherOracle." }, { status: 401 });
 
   if (process.env.ORACLE_CHAT_ENABLED !== "true") {
-    return Response.json({ error: "AI chat is not enabled yet. Configure the provider after the dedicated Oracle database and authentication are ready." }, { status: 503 });
+    return Response.json({ error: "Oracle generation is not enabled yet. The AI provider and usage protections must be configured first." }, { status: 503 });
   }
   if (!process.env.AI_GATEWAY_API_KEY || !process.env.ORACLE_MODEL) {
     return Response.json({ error: "The AI provider is not configured. Set AI_GATEWAY_API_KEY and ORACLE_MODEL." }, { status: 503 });
@@ -59,8 +63,8 @@ export async function POST(request: Request) {
       model: process.env.ORACLE_MODEL,
       system: ORACLE_SYSTEM_PROMPT,
       messages: await convertToModelMessages(messages),
-      maxOutputTokens: 3000,
-      temperature: 0.8,
+      maxOutputTokens: 8000,
+      temperature: 0.9,
       onFinish: async ({ text }) => {
         if (text.trim()) {
           await supabase.from("oracle_messages").insert({
