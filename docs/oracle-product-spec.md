@@ -24,7 +24,8 @@ The experience should be comparable in ease to Gemini's story-generation flow, w
 
 **Optional advanced workspace**
 - Story projects, novel bibles, characters, chapters/scenes, relationships, timelines and revision snapshots may be added as optional tools.
-- A user can move a conversation into a project, or write without creating one.
+- Story Studio appears as a collapsible sidebar section containing Projects, Novel Bible, Characters, Chapters & Scenes, Relationships, Timeline and Revisions.
+- These tools are opt-in and never interrupt the default writing flow.
 - Optional structure must not gate the core writing flow.
 
 **Model/provider layer**
@@ -50,7 +51,7 @@ The experience should be comparable in ease to Gemini's story-generation flow, w
 
 **Telegram**
 - Verify Telegram webhook secret and validate update payloads.
-- Bind Telegram identities to Oracle member accounts through an explicit, expiring linking flow.
+- Bind Telegram identities only to separately authenticated operations administrators through an explicit, expiring linking flow.
 - Read-only status and alert acknowledgement can be low risk.
 - Sensitive actions (publish/unpublish, role changes, account actions, deployments, refunds, data deletion) require explicit role checks and, where configured, a second confirmation in the Oracle console.
 - Never accept arbitrary shell, SQL, or unrestricted URL commands from chat.
@@ -59,8 +60,8 @@ The experience should be comparable in ease to Gemini's story-generation flow, w
 
 ### C. Public Story Library
 
-- Members can submit original stories or drafts.
-- Drafts and submissions are private to their author and moderators.
+- Visitors can submit stories without creating a member account; submission endpoints must use abuse controls, rate limits and moderation queues.
+- Do not promise private cloud drafts without an authenticated identity. Unpublished submissions are accessible only to authorized moderators and the submitting browser receives a one-time receipt/reference.
 - Publication requires an explicit moderator/admin decision.
 - Public pages show approved, published content only.
 - Support categories, tags, search, author display name, content notices, cover art, featured stories, report flow, takedown and revision history.
@@ -81,24 +82,26 @@ The experience should be comparable in ease to Gemini's story-generation flow, w
 
 ## Access model
 
-- Writing should be accessible without mandatory account creation when safe anonymous usage controls are ready.
-- Accounts provide private history, saved work, submissions and personal settings.
-- Roles: member, moderator, operations, administrator, owner. Permissions are explicit and least-privilege.
+- No public/member account system, sign-in wall, member dashboard, or account-based conversation library.
+- The writing surface is directly accessible. Browser-local session continuity may be offered without creating an account; it must be clearly described as local to that browser.
+- Story Studio tools are optional sidebar utilities. Saving structured projects across devices is not promised unless a future explicit storage/access model is approved.
+- Separate administrator authentication is retained only for moderation, operations and other privileged controls. It is not a member account system.
+- Roles: moderator, operations, administrator, owner. Permissions are explicit and least-privilege.
 - Telegram is a channel, not an authority bypass: the same server-side role and approval rules apply.
 - Every privileged operation is auditable.
 
 ## Suggested navigation
 
 - Write (primary)
-- Library
-- Showcase
-- Operations (authorized roles only)
-- Account / saved conversations (optional)
+- Story Studio (sidebar group: Projects, Novel Bible, Characters, Chapters & Scenes, Relationships, Timeline, Revisions)
+- Story Library
+- Video Showcase
+- Operations (administrator authentication required)
 
 ## Delivery sequence
 
 1. Creative-first shell and open writing UX; remove the Studio dashboard as the default entry.
-2. Secure provider gateway, rate limiting, usage controls and optional saved sessions.
+2. Secure provider gateway, rate limiting, usage controls and browser-local session continuity; remove member sign-in and private account workspace.
 3. Story Library submission, moderation, GitHub publication adapter and public reading pages.
 4. Main-site Gallery feed and preview storefront; entitlement/purchase integration.
 5. Signed main-site monitoring events, event console and Telegram bot linking/alerts.
@@ -109,7 +112,7 @@ The experience should be comparable in ease to Gemini's story-generation flow, w
 - A first-time visitor can understand and start the writing flow without filling project forms.
 - Optional modules never block story generation.
 - AI-disabled state is honest and helpful.
-- Private drafts cannot be read publicly or by other members.
+- Unpublished submissions are never publicly readable; only authorized moderators can access them.
 - Unapproved stories never appear in the public Library.
 - Telegram cannot execute privileged actions without server-side authorization and audit logging.
 - Monitoring continues without a browser tab being open.
