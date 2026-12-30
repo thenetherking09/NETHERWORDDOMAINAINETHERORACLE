@@ -1,41 +1,64 @@
 # NetherOracle
 
-Standalone creative intelligence workspace for Netherworld Domain.
+NetherOracle is the creative assistant and operations companion for Netherworld Domain. Its interface should feel like a natural conversation, not a project-management system.
 
-## Phase 1
-- Next.js App Router + TypeScript.
-- Streaming chat UI using AI SDK 6.
-- Provider/model selection through Vercel AI Gateway.
-- Creative system prompt with canon-aware instructions.
+## Product direction
 
-## Phase 2
-- Supabase Auth with cookie-backed SSR sessions.
-- Email/password sign-in and account registration.
-- Protected private workspace and sign-out.
-- Private conversations and messages with row-level security.
-- Each chat is scoped to its authenticated owner.
+### 1. Creative assistant
+- Open-ended, Gemini-style story generation and brainstorming.
+- Start from a sentence, idea, draft, scene, or prompt; no required project setup or structured writing parameters.
+- Continue, expand, rewrite, imagine, and write complete stories in the voice and direction requested by the user.
+- Respect user-provided canon and never revive retired lore.
 
-## Setup
-1. Create a dedicated Supabase project for NetherOracle. Do not reuse the main Netherworld Domain production project.
-2. Apply `database/migrations/20261229130000_phase2_auth_conversations.sql` to that dedicated project.
-3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the project Connect dialog.
-4. Set the Auth site URL to the deployed Oracle URL and add `/auth/callback` to the allowed redirect URLs.
-5. Set `NEXT_PUBLIC_SITE_URL` to the Oracle origin.
-6. Set `AI_GATEWAY_API_KEY`, `ORACLE_MODEL` and `ORACLE_CHAT_ENABLED=true` only after rate limiting and abuse protection are enabled.
-7. Run `npm install`, `npm run typecheck`, `npm run lint`, and `npm run build`.
+### 2. Website and Telegram monitoring
+- Receive Telegram bot updates through a verified webhook.
+- Receive website activity events through a signed server-to-server endpoint.
+- Persist events, surface important activity in Oracle, and send Telegram alerts.
+- Monitoring must run through durable scheduled/event infrastructure; do not rely on an in-memory process or a browser tab.
+- Never expose bot tokens, signing secrets, or privileged database credentials.
 
-## Security
-- Supabase service-role keys are not used in this app.
-- Never put secrets in `NEXT_PUBLIC_*` variables.
-- All user data tables have RLS and owner checks.
-- AI endpoints require a verified Supabase user.
-- Keep AI generation disabled until deployment configuration and rate limits are in place.
+### 3. Public Library
+- Members can submit stories.
+- Admin/moderator review is required before publication.
+- Published stories are public and discoverable.
+- Store approved story source in the GitHub repository where practical; database records track publication and repository revision.
 
-## Roadmap
-1. App and streaming foundation.
-2. Authentication and persistent conversations.
-3. Story workspace: projects, bibles, characters, chapters, timelines and relationships.
-4. Canon-aware retrieval and revision history.
-5. Image/video provider adapters and media workflow.
-6. Main-site integration and deployment hardening.
-7. Self-hosted inference last.
+### 4. Gallery sales showcase
+- Read eligible image/video previews from the main Netherworld Domain gallery through a controlled integration.
+- Show previews to customers with a verified purchase entitlement.
+- Keep original media in the main repository where practical. Do not copy paid originals into a public Oracle bundle.
+- Enforce purchase access on the server, not only in the UI.
+
+## Deliberately out of scope
+
+Do not build story projects, novel bibles, character databases, chapter/scene managers, relationship graphs, timelines, revision snapshot systems, or a Creative Studio dashboard.
+
+## Current foundation
+
+- Next.js App Router and TypeScript.
+- AI SDK streaming chat through Vercel AI Gateway.
+- Dedicated Supabase project for Oracle identity and private conversations.
+- Supabase row-level security on private conversation data.
+- AI generation remains disabled until provider configuration, rate limits, and abuse protections are ready.
+
+## Environment
+
+Required for member auth:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `NEXT_PUBLIC_SITE_URL`
+
+Required to enable generation:
+- `AI_GATEWAY_API_KEY`
+- `ORACLE_MODEL`
+- `ORACLE_CHAT_ENABLED=true`
+
+Integration secrets (server-only; configure only when the corresponding feature is implemented):
+- `TELEGRAM_BOT_TOKEN`
+- `TELEGRAM_WEBHOOK_SECRET`
+- `ORACLE_MONITOR_SECRET`
+- Main-site event signing secret and approved gallery API credentials.
+
+## Development
+
+Run `npm install`, `npm run typecheck`, `npm run lint`, and `npm run build`.
